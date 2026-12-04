@@ -5,3 +5,9 @@
 # Python generated files
 __pycache__/
 *.py[cod]
+
+# Downloaded and processed datasets
+datasets/raw/*
+!datasets/raw/.gitkeep
+datasets/processed/*
+!datasets/processed/.gitkeep
