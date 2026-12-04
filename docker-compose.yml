@@ -1,0 +1,42 @@
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: polydb-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  mongodb:
+    image: mongo:7
+    container_name: polydb-mongodb
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD}
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    restart: unless-stopped
+
+  cockroachdb:
+    image: cockroachdb/cockroach:v24.3.0
+    container_name: polydb-cockroachdb
+    command: start-single-node --insecure --advertise-addr=cockroachdb
+    ports:
+      - "127.0.0.1:26257:26257"
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - cockroach_data:/cockroach/cockroach-data
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  mongodb_data:
+  cockroach_data:
